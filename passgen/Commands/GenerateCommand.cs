@@ -1,5 +1,6 @@
 namespace passgen.Commands;
 
+using System.Security.Cryptography;
 using passgen;
 using passgen.Models;
 using passgen.Utils;
@@ -46,9 +47,8 @@ public static class GenerateCommand
         if (string.IsNullOrEmpty(chars))
             chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
-        var random = new Random();
-
-        return new string([.. Enumerable.Range(0, length).Select(_ => chars[random.Next(chars.Length)])]);
+        // System.Random is predictable, so it can't generate passwords
+        return RandomNumberGenerator.GetString(chars, length);
     }
 
     public static void Execute(string[] args)
